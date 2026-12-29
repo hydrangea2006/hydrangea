@@ -37,11 +37,58 @@
 
 ```text
 hydrangea/
-├── arch/riscv/  # 启动汇编、链接脚本等架构相关代码
-├── kernel/      # 内核入口、任务调度与同步
-├── mm/          # 内存管理
-├── drivers/     # 设备驱动
-├── tests/       # 测试与实验
-├── docs/        # 设计文档
-└── Makefile
+├── arch/riscv/
+│   ├── entry.S           # 启动入口与栈初始化
+│   ├── kernel.ld         # 内核链接脚本
+│   ├── trap.S            # 陷阱入口与返回
+│   ├── swtch.S           # 线程上下文切换
+│   ├── sbi.c             # SBI 调用封装
+│   ├── timer.c           # 定时器配置
+│   └── include/
+│       └── riscv.h       # CSR 访问与寄存器定义
+├── kernel/
+│   ├── main.c            # 内核初始化
+│   ├── panic.c           # 致命错误处理
+│   ├── printk.c          # 内核日志
+│   ├── trap.c            # 异常与中断分发
+│   ├── task.c            # 线程创建、退出与状态管理
+│   ├── sched/
+│   │   ├── sched.c       # 调度入口与运行统计
+│   │   ├── rr.c          # 时间片轮转
+│   │   ├── priority.c    # 优先级调度
+│   │   └── mlfq.c        # 多级反馈队列
+│   └── sync/
+│       ├── wait.c        # 等待队列与唤醒
+│       ├── mutex.c       # 互斥锁
+│       └── semaphore.c   # 信号量
+├── mm/
+│   ├── page.c            # 物理页分配与回收
+│   ├── heap.c            # 内核堆（可选）
+│   └── vm.c              # Sv39 页表与地址映射（可选）
+├── drivers/
+│   ├── uart.c            # 串口收发
+│   └── console.c         # 控制台输入输出
+├── include/
+│   ├── types.h           # 基础类型
+│   ├── kernel.h          # 内核公共接口
+│   ├── task.h            # 线程控制块与线程接口
+│   ├── sched.h           # 调度策略接口
+│   ├── sync.h            # 同步原语
+│   └── mm.h              # 内存管理接口
+├── lib/
+│   ├── string.c          # 字符串与内存操作
+│   └── printf.c          # 格式化输出
+├── shell/
+│   ├── shell.c           # 命令解析与分发
+│   └── commands.c        # 内置命令
+├── tests/
+│   ├── page_test.c       # 物理页分配测试
+│   ├── preempt_test.c    # 抢占测试
+│   ├── sync_test.c       # 生产者与消费者实验
+│   └── sched_bench.c     # 调度性能对比
+├── docs/                 # 设计文档与实验记录
+├── scripts/              # 调试与测试脚本
+├── Makefile              # 编译、链接与 QEMU 启动
+├── .gitignore
+└── README.md
 ```
